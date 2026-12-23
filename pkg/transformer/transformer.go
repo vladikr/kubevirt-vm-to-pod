@@ -109,7 +109,7 @@ func NewVMToPodTransformer(opts ...TransformerOption) *VMToPodTransformer {
     resourceQuotaStore := cache.NewStore(cache.DeletionHandlingMetaNamespaceKeyFunc)
     namespaceStore := cache.NewStore(cache.DeletionHandlingMetaNamespaceKeyFunc)
 
-	launcherImage := "quay.io/kubevirt/virt-launcher:v1.8.0"
+	launcherImage := "quay.io/kubevirt/virt-launcher:v1.8.4"
 
 	templateSvc := services.NewTemplateService(
 		launcherImage,

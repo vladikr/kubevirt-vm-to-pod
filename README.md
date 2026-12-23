@@ -15,7 +15,7 @@ Convert KubeVirt VirtualMachine definitions into standalone Pods that can run ou
 - ✅ Mount KVM devices for hardware virtualization
 - ✅ VM health checks for status monitoring via `podman events`
 - ✅ Compatible with Podman kube play
-- ✅ Uses KubeVirt v1.8.0 APIs
+- ✅ Uses KubeVirt v1.8.4 APIs (OpenShift Virtualization 4.22)
 
 ## Installation
 
@@ -84,7 +84,7 @@ podman kube play pod.yaml
 | `--mount-devices` | Mount KVM devices (/dev/kvm, /dev/vhost-net, /dev/net/tun) for standalone execution | `true` |
 | `--no-passt` | Preserve original network bindings instead of converting to Passt (requires CNI plugins) | `false` |
 | `--add-console-proxy` | Add console proxy sidecar to the Pod | `false` |
-| `--launcher-image` | Virt-launcher container image | `quay.io/kubevirt/virt-launcher:v1.8.0` |
+| `--launcher-image` | Virt-launcher container image | `quay.io/kubevirt/virt-launcher:v1.8.4` |
 | `--instancetype-file` | Path to VirtualMachineInstancetype YAML file (optional) | - |
 | `--preference-file` | Path to VirtualMachinePreference YAML file (optional) | - |
 | `--proxy-image` | Console proxy container image | `quay.io/vladikr/kubevirt-console-proxy:latest` |
@@ -147,7 +147,7 @@ podman kube play pod.yaml
   --preference-file=preference.yaml \
   --add-console-proxy \
   --mount-devices \
-  --launcher-image=quay.io/kubevirt/virt-launcher:v1.8.0 \
+  --launcher-image=quay.io/kubevirt/virt-launcher:v1.8.4 \
   > pod.yaml
 ```
 
@@ -443,7 +443,8 @@ VirtualMachine YAML
 
 ## Compatibility
 
-- **KubeVirt Version**: v1.8.0
+- **KubeVirt Version**: v1.8.4
+- **OpenShift Virtualization**: 4.22
 - **Kubernetes APIs**: v0.34.2
 - **Architectures**: amd64, arm64
 - **Container Runtime**: Podman 4.x+, Docker (experimental)
